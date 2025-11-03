@@ -3,16 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart House Painting System</title>
+    <title>PaintEase™ — Smart House Painting Website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary: #4a6fa5;
-            --secondary: #6b8cbc;
+            --primary: #4a90e2;
+            --secondary: #5c6bc0;
             --light: #f5f7fa;
             --dark: #333;
             --success: #4caf50;
             --error: #f44336;
             --warning: #ff9800;
+            --footer: #2c3e50;
         }
         
         * {
@@ -37,10 +39,8 @@
         
         /* Header Styles */
         header {
-            background-color: var(--primary);
-            color: white;
-            padding: 1rem 0;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
             position: sticky;
             top: 0;
             z-index: 100;
@@ -50,15 +50,20 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            padding: 1rem 0;
         }
         
         .logo {
             font-size: 1.8rem;
             font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
         }
         
-        .logo span {
-            color: var(--light);
+        .logo i {
+            margin-right: 10px;
+            color: var(--secondary);
         }
         
         nav ul {
@@ -71,7 +76,7 @@
         }
         
         nav ul li a {
-            color: white;
+            color: var(--dark);
             text-decoration: none;
             font-weight: 500;
             transition: color 0.3s;
@@ -80,18 +85,19 @@
         }
         
         nav ul li a:hover {
-            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--primary);
         }
         
         nav ul li a.active {
-            background-color: var(--secondary);
+            background-color: var(--primary);
+            color: white;
         }
         
         /* Hero Section */
         .hero {
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             color: white;
-            padding: 4rem 0;
+            padding: 5rem 0;
             text-align: center;
         }
         
@@ -281,6 +287,11 @@
             margin-bottom: 0.3rem;
         }
         
+        .eco-rating {
+            color: #ffc107;
+            margin: 0.5rem 0;
+        }
+        
         /* Booking Modal */
         .modal {
             display: none;
@@ -378,9 +389,31 @@
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
         
+        /* About */
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .about-text h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .about-image {
+            text-align: center;
+        }
+        
+        .about-image i {
+            font-size: 8rem;
+            color: var(--primary);
+        }
+        
         /* Footer */
         footer {
-            background-color: var(--primary);
+            background-color: var(--footer);
             color: white;
             padding: 2rem 0;
             text-align: center;
@@ -411,6 +444,12 @@
             text-decoration: underline;
         }
         
+        .copyright {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #bbb;
+        }
+        
         /* Responsive */
         @media (max-width: 768px) {
             .header-content {
@@ -439,14 +478,16 @@
     <!-- Header -->
     <header>
         <div class="container header-content">
-            <div class="logo">Smart<span>Paint</span></div>
+            <div class="logo">
+                <i class="fas fa-paint-roller"></i>
+                PaintEase™
+            </div>
             <nav>
                 <ul>
                     <li><a href="#home" class="active">Home</a></li>
                     <li><a href="#estimate">Estimate</a></li>
-                    <li><a href="#palette">Colors</a></li>
                     <li><a href="#painters">Painters</a></li>
-                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#about">About</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
             </nav>
@@ -456,8 +497,8 @@
     <!-- Hero Section -->
     <section class="hero" id="home">
         <div class="container">
-            <h1>Smart House Painting System</h1>
-            <p>Estimate painting costs, visualize wall colors, and find professional painters online</p>
+            <h1>PaintEase™ — Smart House Painting</h1>
+            <p>Estimate painting costs, visualize wall colors, and connect with professional painters - all in one place</p>
             <a href="#estimate" class="btn">Get Started</a>
         </div>
     </section>
@@ -466,29 +507,37 @@
     <section class="features">
         <div class="container">
             <div class="section-title">
-                <h2>Our Features</h2>
-                <p>Everything you need for your house painting project</p>
+                <h2>Why Choose PaintEase™?</h2>
+                <p>Our innovative features make your painting project simple and stress-free</p>
             </div>
             <div class="features-grid">
                 <div class="feature-card">
-                    <div class="feature-icon">📐</div>
-                    <h3>Cost Estimation</h3>
-                    <p>Calculate accurate painting costs based on wall dimensions and paint selection.</p>
+                    <div class="feature-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3>PaintEase EstiCalc</h3>
+                    <p>Our proprietary algorithm calculates accurate painting costs based on wall dimensions and paint selection.</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">🎨</div>
+                    <div class="feature-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
                     <h3>Color Visualization</h3>
-                    <p>Preview how different colors will look on your walls with our simulation tool.</p>
+                    <p>Preview how different colors will look on your walls with our advanced simulation tool.</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">👨‍🔧</div>
-                    <h3>Painter Booking</h3>
-                    <p>Find and book professional painters in your area with just a few clicks.</p>
+                    <div class="feature-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Professional Painters</h3>
+                    <p>Connect with verified, experienced painters in your area with just a few clicks.</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">💡</div>
-                    <h3>Color Suggestions</h3>
-                    <p>Get expert color recommendations for your space.</p>
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Eco Paint Index</h3>
+                    <p>Make environmentally conscious choices with our Eco Paint Rating system.</p>
                 </div>
             </div>
         </div>
@@ -498,8 +547,8 @@
     <section class="calculator" id="estimate">
         <div class="container">
             <div class="section-title">
-                <h2>Painting Cost Estimator</h2>
-                <p>Enter your wall dimensions and paint preferences to get an instant cost estimate</p>
+                <h2>Paint Cost Estimator</h2>
+                <p>Use our PaintEase EstiCalc™ to get an instant, accurate cost estimate</p>
             </div>
             <div class="calculator-form">
                 <form id="estimateForm">
@@ -532,16 +581,27 @@
                             <option value="Asian Paints">Asian Paints</option>
                             <option value="Berger">Berger</option>
                             <option value="Nerolac">Nerolac</option>
+                            <option value="Dulux">Dulux</option>
+                            <option value="Benjamin Moore">Benjamin Moore</option>
                         </select>
                     </div>
                     
                     <div class="form-group">
                         <label for="paint_color">Paint Color</label>
-                        <input type="color" id="paint_color" class="form-control" value="#4a6fa5">
+                        <input type="color" id="paint_color" class="form-control" value="#4a90e2">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="complexity">Project Complexity</label>
+                        <select id="complexity" class="form-control" required>
+                            <option value="1">Simple (one color, basic walls)</option>
+                            <option value="1.2">Moderate (multiple colors, some trim work)</option>
+                            <option value="1.5">Complex (detailed work, multiple textures)</option>
+                        </select>
                     </div>
                     
                     <button type="submit" class="btn btn-primary">Calculate Estimate</button>
-                    <button type="button" id="downloadEstimate" class="btn btn-secondary" style="display: none; margin-left: 10px;">Download Estimate</button>
+                    <button type="button" id="downloadEstimate" class="btn btn-secondary" style="display: none; margin-left: 10px;">Download Paint Plan</button>
                 </form>
                 
                 <div class="result-container" id="resultContainer">
@@ -558,9 +618,21 @@
                         <span>Labor Charges:</span>
                         <span id="laborCharges">₹0</span>
                     </div>
+                    <div class="result-item">
+                        <span>Complexity Factor:</span>
+                        <span id="complexityFactor">1.0</span>
+                    </div>
                     <div class="result-item result-total">
                         <span>Total Cost:</span>
                         <span id="totalCost">₹0</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Eco Rating:</span>
+                        <span id="ecoRating">N/A</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Painter Suggestion:</span>
+                        <span id="painterSuggestion">-</span>
                     </div>
                     
                     <h4>Color Preview</h4>
@@ -574,31 +646,31 @@
     <section class="color-palette" id="palette">
         <div class="container">
             <div class="section-title">
-                <h2>Color Palette Suggestions</h2>
-                <p>Explore our expert-recommended color combinations</p>
+                <h2>AI Mood-Based Color Recommendations</h2>
+                <p>Select a mood to discover the perfect color palette for your space</p>
             </div>
             <div class="palette-grid">
-                <div class="color-item" data-color="#4a6fa5">
-                    <div class="color-swatch" style="background-color: #4a6fa5;"></div>
-                    <p>Ocean Breeze</p>
+                <div class="color-item" data-color="#4a90e2" data-mood="Calm Blue">
+                    <div class="color-swatch" style="background-color: #4a90e2;"></div>
+                    <p>Calm Blue</p>
                 </div>
-                <div class="color-item" data-color="#e74c3c">
+                <div class="color-item" data-color="#f39c12" data-mood="Energy Yellow">
+                    <div class="color-swatch" style="background-color: #f39c12;"></div>
+                    <p>Energy Yellow</p>
+                </div>
+                <div class="color-item" data-color="#2ecc71" data-mood="Fresh Green">
+                    <div class="color-swatch" style="background-color: #2ecc71;"></div>
+                    <p>Fresh Green</p>
+                </div>
+                <div class="color-item" data-color="#9b59b6" data-mood="Luxury Purple">
+                    <div class="color-swatch" style="background-color: #9b59b6;"></div>
+                    <p>Luxury Purple</p>
+                </div>
+                <div class="color-item" data-color="#e74c3c" data-mood="Passion Red">
                     <div class="color-swatch" style="background-color: #e74c3c;"></div>
                     <p>Passion Red</p>
                 </div>
-                <div class="color-item" data-color="#2ecc71">
-                    <div class="color-swatch" style="background-color: #2ecc71;"></div>
-                    <p>Emerald Green</p>
-                </div>
-                <div class="color-item" data-color="#f39c12">
-                    <div class="color-swatch" style="background-color: #f39c12;"></div>
-                    <p>Golden Sun</p>
-                </div>
-                <div class="color-item" data-color="#9b59b6">
-                    <div class="color-swatch" style="background-color: #9b59b6;"></div>
-                    <p>Royal Purple</p>
-                </div>
-                <div class="color-item" data-color="#1abc9c">
+                <div class="color-item" data-color="#1abc9c" data-mood="Turquoise">
                     <div class="color-swatch" style="background-color: #1abc9c;"></div>
                     <p>Turquoise</p>
                 </div>
@@ -611,7 +683,7 @@
         <div class="container">
             <div class="section-title">
                 <h2>Professional Painters</h2>
-                <p>Find experienced painters in your area</p>
+                <p>Connect with verified, experienced painters in your area</p>
             </div>
             <div class="painters-grid">
                 <div class="painter-card">
@@ -620,6 +692,14 @@
                     <p><strong>Service:</strong> Interior & Exterior</p>
                     <p><strong>Rate:</strong> ₹450/hour</p>
                     <p><strong>Experience:</strong> 10+ years</p>
+                    <div class="eco-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        (4.5/5)
+                    </div>
                     <button class="btn book-btn" data-painter="Rajesh Kumar">Book Now</button>
                 </div>
                 
@@ -629,6 +709,14 @@
                     <p><strong>Service:</strong> Interior Painting</p>
                     <p><strong>Rate:</strong> ₹400/hour</p>
                     <p><strong>Experience:</strong> 8+ years</p>
+                    <div class="eco-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        (4.0/5)
+                    </div>
                     <button class="btn book-btn" data-painter="Suresh Patel">Book Now</button>
                 </div>
                 
@@ -638,6 +726,14 @@
                     <p><strong>Service:</strong> Exterior Painting</p>
                     <p><strong>Rate:</strong> ₹500/hour</p>
                     <p><strong>Experience:</strong> 12+ years</p>
+                    <div class="eco-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        (5.0/5)
+                    </div>
                     <button class="btn book-btn" data-painter="Ramesh Singh">Book Now</button>
                 </div>
             </div>
@@ -680,27 +776,26 @@
         </div>
     </div>
 
-    <!-- Testimonials Section -->
-    <section class="testimonials" id="testimonials">
+    <!-- About Section -->
+    <section class="about" id="about">
         <div class="container">
             <div class="section-title">
-                <h2>Customer Testimonials</h2>
-                <p>What our customers say about our service</p>
+                <h2>About PaintEase™</h2>
+                <p>Innovating the home painting experience since 2025</p>
             </div>
-            <div class="testimonial-grid">
-                <div class="testimonial-card">
-                    <p class="testimonial-text">"The cost estimator helped me plan my budget perfectly. The painter I booked was professional and did an excellent job!"</p>
-                    <p class="testimonial-author">- Priya Sharma, Delhi</p>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Our Mission</h3>
+                    <p>PaintEase™ was founded with a simple mission: to make home painting projects simple, transparent, and stress-free for everyone.</p>
+                    <p>Our proprietary PaintEase EstiCalc™ algorithm, Eco Paint Index, and AI Mood-Based Color Recommender combine cutting-edge technology with industry expertise to deliver an unparalleled user experience.</p>
+                    <p>We connect homeowners with verified professional painters, ensuring quality workmanship and customer satisfaction.</p>
+                    <h3>Our Values</h3>
+                    <p><i class="fas fa-check-circle"></i> Innovation in home improvement technology</p>
+                    <p><i class="fas fa-check-circle"></i> Environmental responsibility through our Eco Paint Index</p>
+                    <p><i class="fas fa-check-circle"></i> Connecting communities with skilled professionals</p>
                 </div>
-                
-                <div class="testimonial-card">
-                    <p class="testimonial-text">"I loved the color visualization feature. It helped me choose the perfect shade for my living room. Highly recommended!"</p>
-                    <p class="testimonial-author">- Amit Kumar, Mumbai</p>
-                </div>
-                
-                <div class="testimonial-card">
-                    <p class="testimonial-text">"Booking a painter was so easy. The service was prompt and the quality of work exceeded my expectations."</p>
-                    <p class="testimonial-author">- Neha Patel, Bangalore</p>
+                <div class="about-image">
+                    <i class="fas fa-paint-brush"></i>
                 </div>
             </div>
         </div>
@@ -744,17 +839,21 @@
     <!-- Footer -->
     <footer>
         <div class="container footer-content">
-            <div class="logo">Smart<span>Paint</span></div>
-            <p>Smart House Painting System - Estimate costs and visualize colors</p>
+            <div class="logo">
+                <i class="fas fa-paint-roller"></i>
+                PaintEase™
+            </div>
+            <p>Smart House Painting Solutions</p>
             <ul class="footer-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#estimate">Estimate</a></li>
-                <li><a href="#palette">Colors</a></li>
                 <li><a href="#painters">Painters</a></li>
-                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#about">About</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
-            <p>&copy; 2023 Smart House Painting System. All rights reserved.</p>
+            <div class="copyright">
+                Copyright © 2025 PaintEase Technologies — All Rights Reserved
+            </div>
         </div>
     </footer>
 
@@ -785,7 +884,7 @@
             });
         });
         
-        // Cost estimation calculator
+        // PaintEase EstiCalc Algorithm
         document.getElementById('estimateForm').addEventListener('submit', function(e) {
             e.preventDefault();
             
@@ -796,36 +895,69 @@
             const paintType = document.getElementById('paint_type').value;
             const paintBrand = document.getElementById('paint_brand').value;
             const paintColor = document.getElementById('paint_color').value;
+            const complexity = parseFloat(document.getElementById('complexity').value);
             
             // Calculate area
             const totalArea = wallHeight * wallWidth * numWalls;
             
-            // Paint cost based on type and brand
-            const paintCosts = {
+            // Paint cost based on type and brand with Eco Paint Index
+            const paintData = {
                 'interior': {
-                    'Asian Paints': 25,
-                    'Berger': 22,
-                    'Nerolac': 20
+                    'Asian Paints': { cost: 25, eco: 4 },
+                    'Berger': { cost: 22, eco: 3 },
+                    'Nerolac': { cost: 20, eco: 3 },
+                    'Dulux': { cost: 30, eco: 5 },
+                    'Benjamin Moore': { cost: 35, eco: 4 }
                 },
                 'exterior': {
-                    'Asian Paints': 35,
-                    'Berger': 32,
-                    'Nerolac': 30
+                    'Asian Paints': { cost: 35, eco: 4 },
+                    'Berger': { cost: 32, eco: 3 },
+                    'Nerolac': { cost: 30, eco: 3 },
+                    'Dulux': { cost: 40, eco: 5 },
+                    'Benjamin Moore': { cost: 45, eco: 4 }
                 }
             };
             
-            const paintCostPerSqft = paintCosts[paintType][paintBrand];
-            const laborCharges = 2000; // Fixed labor charges
+            const paintInfo = paintData[paintType][paintBrand];
+            const paintCostPerSqft = paintInfo.cost;
+            const ecoRating = paintInfo.eco;
             
-            // Calculate total cost
+            // Labor charges with complexity factor
+            const baseLabor = 2000;
+            const laborCharges = baseLabor * complexity;
+            
+            // PaintEase EstiCalc Algorithm:
+            // Total_Cost = (Wall_Area × Paint_Cost) + (Labor × Complexity_Factor)
             const paintCost = totalArea * paintCostPerSqft;
             const totalCost = paintCost + laborCharges;
+            
+            // Painter suggestion based on paint type
+            let painterSuggestion = "General Painter";
+            if (paintType === "interior") {
+                painterSuggestion = "Interior Specialist";
+            } else if (paintType === "exterior") {
+                painterSuggestion = "Exterior Specialist";
+            }
             
             // Update result display
             document.getElementById('totalArea').textContent = totalArea + ' sq.ft.';
             document.getElementById('paintCost').textContent = '₹' + paintCostPerSqft + '/sq.ft.';
-            document.getElementById('laborCharges').textContent = '₹' + laborCharges;
-            document.getElementById('totalCost').textContent = '₹' + totalCost;
+            document.getElementById('laborCharges').textContent = '₹' + laborCharges.toFixed(2);
+            document.getElementById('complexityFactor').textContent = complexity;
+            document.getElementById('totalCost').textContent = '₹' + totalCost.toFixed(2);
+            
+            // Eco rating display
+            let ecoStars = '';
+            for (let i = 0; i < 5; i++) {
+                if (i < ecoRating) {
+                    ecoStars += '<i class="fas fa-star"></i>';
+                } else {
+                    ecoStars += '<i class="far fa-star"></i>';
+                }
+            }
+            document.getElementById('ecoRating').innerHTML = ecoStars + ' (' + ecoRating + '/5)';
+            
+            document.getElementById('painterSuggestion').textContent = painterSuggestion;
             
             // Update color preview
             document.getElementById('colorPreview').style.backgroundColor = paintColor;
@@ -840,27 +972,39 @@
             document.getElementById('resultContainer').scrollIntoView({ behavior: 'smooth' });
         });
         
-        // Download estimate functionality
+        // Download Paint Plan PDF functionality
         document.getElementById('downloadEstimate').addEventListener('click', function() {
             const totalArea = document.getElementById('totalArea').textContent;
             const paintCost = document.getElementById('paintCost').textContent;
             const laborCharges = document.getElementById('laborCharges').textContent;
+            const complexityFactor = document.getElementById('complexityFactor').textContent;
             const totalCost = document.getElementById('totalCost').textContent;
+            const ecoRating = document.getElementById('ecoRating').textContent;
+            const painterSuggestion = document.getElementById('painterSuggestion').textContent;
             
             const estimateText = 
-                `Smart House Painting System - Cost Estimate\n\n` +
+                `PaintEase™ - Your Smart Home Painting Partner\n\n` +
+                `Paint Plan Report\n` +
+                `========================\n\n` +
+                `Project Details:\n` +
+                `----------------\n` +
                 `Total Wall Area: ${totalArea}\n` +
                 `Paint Cost: ${paintCost}\n` +
                 `Labor Charges: ${laborCharges}\n` +
+                `Complexity Factor: ${complexityFactor}\n` +
                 `Total Cost: ${totalCost}\n\n` +
-                `Thank you for using our service!`;
+                `Eco Rating: ${ecoRating}\n` +
+                `Painter Suggestion: ${painterSuggestion}\n\n` +
+                `Thank you for using PaintEase™!\n` +
+                `Generated by PaintEase™ — Your Smart Home Painting Partner\n` +
+                `Copyright © 2025 PaintEase Technologies — All Rights Reserved`;
             
             const blob = new Blob([estimateText], { type: 'text/plain' });
             const url = URL.createObjectURL(blob);
             
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'painting-estimate.txt';
+            a.download = 'paintease-paint-plan.txt';
             document.body.appendChild(a);
             a.click();
             
@@ -903,11 +1047,73 @@
             }
         });
         
+        // Special booking confirmation
         bookingForm.addEventListener('submit', function(e) {
             e.preventDefault();
-            alert('Thank you for booking! We will contact you shortly to confirm your appointment.');
-            bookingModal.style.display = 'none';
-            this.reset();
+            
+            // Get form values
+            const customerName = document.getElementById('customer_name').value;
+            const painterName = document.getElementById('painter_name').value;
+            
+            // Hide the form and show success message
+            const modalContent = document.querySelector('.modal-content');
+            modalContent.innerHTML = `
+                <div class="booking-success">
+                    <h2 style="color: var(--primary); text-align: center;">🎉 Booking Confirmed! 🎉</h2>
+                    <p style="text-align: center; margin: 1rem 0;">Thank you, <strong>${customerName}</strong>!</p>
+                    <p style="text-align: center; margin: 1rem 0;">Your booking with <strong>${painterName}</strong> has been confirmed.</p>
+                    <p style="text-align: center; margin: 1rem 0;">We've sent a confirmation email with all the details.</p>
+                    <p style="text-align: center; margin: 1rem 0;">Get ready for a beautiful transformation! 🎨</p>
+                    <button class="btn btn-primary" id="closeSuccess" style="display: block; margin: 0 auto;">Close</button>
+                </div>
+            `;
+            
+            // Add event listener to close button
+            document.getElementById('closeSuccess').addEventListener('click', function() {
+                bookingModal.style.display = 'none';
+                // Reset form
+                bookingForm.reset();
+                // Restore original form
+                modalContent.innerHTML = `
+                    <span class="close-modal">&times;</span>
+                    <h2>Book a Painter</h2>
+                    <form id="bookingForm">
+                        <div class="form-group">
+                            <label for="customer_name">Your Name</label>
+                            <input type="text" id="customer_name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="customer_email">Email</label>
+                            <input type="email" id="customer_email" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="customer_phone">Phone</label>
+                            <input type="tel" id="customer_phone" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="booking_date">Preferred Date</label>
+                            <input type="date" id="booking_date" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="painter_name">Painter</label>
+                            <input type="text" id="painter_name" class="form-control" readonly>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Confirm Booking</button>
+                    </form>
+                `;
+                
+                // Reattach event listeners
+                document.querySelector('.close-modal').addEventListener('click', function() {
+                    bookingModal.style.display = 'none';
+                });
+                
+                document.getElementById('bookingForm').addEventListener('submit', arguments.callee);
+            });
         });
         
         // Color palette selection
@@ -917,14 +1123,14 @@
         colorItems.forEach(item => {
             item.addEventListener('click', function() {
                 const color = this.getAttribute('data-color');
+                const mood = this.getAttribute('data-mood');
                 paintColorInput.value = color;
+                
+                // Show a message with the mood
+                alert(`You selected ${mood}! This color is perfect for creating a ${mood.toLowerCase()} atmosphere in your space.`);
                 
                 // Scroll to estimate section
                 document.getElementById('estimate').scrollIntoView({ behavior: 'smooth' });
-                
-                // Add visual feedback
-                colorItems.forEach(i => i.style.border = 'none');
-                this.style.border = '2px solid #333';
             });
         });
         
